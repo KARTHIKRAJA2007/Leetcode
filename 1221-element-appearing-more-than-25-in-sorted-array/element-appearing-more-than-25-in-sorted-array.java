@@ -1,13 +1,9 @@
 class Solution {
     public int findSpecialInteger(int[] arr) {
-        int c=0,num=arr[0];
-        for(int a : arr){
-            if(a==num) c++;
-            else{
-                c=1;
-                num=a;
-            }
-            if(c>arr.length/4) return a;
+        int n=arr.length;
+        int a=n/4;
+        for(int i=0;i<arr.length-a;i++){
+            if(arr[i]==arr[i+a]) return arr[i];
         }
         return arr[arr.length-1];
     }
