@@ -8,7 +8,7 @@ class Solution {
             q.offer(n);
         }
         long ans = 0;
-        while(q.size()!=0) ans+=(long)q.poll();
+        for(Integer n : q) ans+=(long)n;
         return ans;
     }
 }
