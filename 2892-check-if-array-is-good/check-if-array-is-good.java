@@ -1,9 +1,14 @@
 class Solution {
     public boolean isGood(int[] nums) {
-        Arrays.sort(nums);
-        for(int i=0;i<nums.length-1;i++){
-            if(nums[i]!=i+1) return false;
+        HashSet<Integer> set = new HashSet();
+        boolean flag = false;
+        for(int num : nums){
+            if(num==nums.length-1 && !set.add(num)) flag = true;
+            set.add(num);
         }
-        return nums[nums.length-1]==nums.length-1;
+        for(int i=1;i<nums.length;i++){
+            if(!set.contains(i)) return false;
+        }
+        return flag == true;
     }
 }
