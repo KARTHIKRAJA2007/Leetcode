@@ -1,14 +1,14 @@
 class Solution {
     public boolean isGood(int[] nums) {
-        HashSet<Integer> set = new HashSet();
-        boolean flag = false;
-        for(int num : nums){
-            if(num==nums.length-1 && !set.add(num)) flag = true;
-            set.add(num);
+        int n = nums.length;
+        int[] freq = new int[n+1];
+        for(int num : nums) {
+            if(num>n-1) return false;
+            freq[num]++;
         }
-        for(int i=1;i<nums.length;i++){
-            if(!set.contains(i)) return false;
+        for(int i=1;i<n-1;i++){
+            if(freq[i]!=1) return false;
         }
-        return flag == true;
+        return freq[n-1] == 2;
     }
 }
