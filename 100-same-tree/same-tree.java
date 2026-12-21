@@ -14,13 +14,20 @@
  * }
  */
 class Solution {
+    void dfs(TreeNode root,List<Integer> in){
+        if(root==null){
+            in.add(null);
+            return;
+        }
+        dfs(root.left,in);
+        dfs(root.right,in);
+        in.add(root.val);
+    }
     public boolean isSameTree(TreeNode p, TreeNode q) {
-        if (p == null && q == null)
-            return true;
-        if (p == null || q == null)
-            return false;
-        return (p.val == q.val &&
-                isSameTree(p.left, q.left) &&
-                isSameTree(p.right, q.right));
+        List<Integer> in1 = new ArrayList<>();
+        List<Integer> in2 = new ArrayList<>();
+        dfs(p,in1);
+        dfs(q,in2);
+        return in1.equals(in2);
     }
 }
