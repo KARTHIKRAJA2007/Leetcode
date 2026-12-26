@@ -5,8 +5,8 @@ class Solution {
             if(!bulb[b]) bulb[b]=true;
             else bulb[b]=false;
         }
-        bulbs.clear();
-        for(int i=1;i<=100;i++) if(bulb[i]) bulbs.add(i);
-        return bulbs;
+        List<Integer> ans = new ArrayList();
+        for(int i=1;i<=100;i++) if(bulb[i]) ans.add(i);
+        return ans;
     }
 }
