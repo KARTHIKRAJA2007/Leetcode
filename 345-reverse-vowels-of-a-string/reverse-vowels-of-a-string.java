@@ -10,10 +10,9 @@ class Solution {
                 char temp=arr[left];
                 arr[left]=arr[right];
                 arr[right]=temp;
-                left++;
-                right--;
             }
-            else break;
+            left++;
+            right--;
         }
         return new String(arr);
     }
